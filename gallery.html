@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width= , initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .slider {
+            width: 500px;
+            height: 300px;
+            overflow: hidden;
+            margin: auto;
+            position: relative;
+        }
+
+        .slides {
+            display: flex;
+            transition: 0.5s;
+        }
+
+        .slides img {
+            width: 500px;
+            height: 300px;
+        }
+
+        button {
+            position: absolute;
+            top: 50%;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        .prev {
+            left: 10px;
+        }
+
+        .next {
+            right: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slider">
+        <div class="slides" id="slides">
+            <img src="pictures/D1.jpg" alt="">
+            <img src="pictures/D3.jpg" alt="">
+            <img src="pictures/d4.webp" alt="">
+        </div>
+    </div>
+
+    <button class="prev" onclick="prevSlide()">
+        < </button>
+            <button class="next" onclick="nextSlide()">
+                >
+            </button>
+
+
+
+            <script>
+
+                let index = 0;
+                const slides = document.getElementById("slides");
+                const totalSlides = slides.children.length;
+
+                function nextSlide() {
+                    index++;
+                    if (index >= totalSlides) {
+                        index = 0;
+                    }
+                    updateSlide();
+                }
+
+                function prevSlide() {
+                    index--;
+                    if (index < 0) {
+                        index = totalSlides - 1;
+                    }
+                    updateSlide();
+                }
+
+                function updateSlide() {
+                    slides.style.transform = "translateX(" + (500 * index) + "px)";
+                }
+
+            </script>
+</body>
+
+</html>
